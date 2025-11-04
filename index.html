@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontrol Pintu Smart</title>
+  
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.1.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.1.1/firebase-database.js"></script>
+
+  <!-- CSS untuk desain halaman dan toggle switch -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    h1 {
+      color: #4CAF50;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+    .slider:before {
+      position: absolute;
+      content: '';
+      height: 26px;
+      width: 26px;
+      border-radius: 50%;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+    }
+    input:checked + .slider {
+      background-color: #4CAF50;
+    }
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    #status {
+      font-size: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Kontrol Pintu Smart</h1>
+  
+  <!-- Toggle Switch untuk mengontrol pintu -->
+  <label class="switch">
+    <input type="checkbox" id="toggle" onchange="toggleDoor()">
+    <span class="slider"></span>
+  </label>
+  
+  <p id="status">Pintu Tertutup</p>
+
+  <!-- Script untuk Firebase dan kontrol pintu -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // Initialize Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Fungsi untuk toggle pintu
+    function toggleDoor() {
+      var toggle = document.getElementById("toggle");
+      var status = document.getElementById("status");
+      
+      if (toggle.checked) {
+        db.ref('/doorStatus').set("open");  // Mengubah status pintu menjadi terbuka
+        status.innerText = "Pintu Terbuka"; // Menampilkan status pintu
+      } else {
+        db.ref('/doorStatus').set("closed"); // Mengubah status pintu menjadi tertutup
+        status.innerText = "Pintu Tertutup"; // Menampilkan status pintu
+      }
+    }
+  </script>
+
+</body>
+</html>
